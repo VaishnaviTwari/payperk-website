@@ -206,6 +206,9 @@ dialog{background:#0c0c0c;color:#fff;border:1px solid var(--g2);max-width:560px;
 .consultation-form .consent{font-size:11.5px;line-height:1.5}
 .consultation-form .btn{width:100%;min-height:50px}
 .consultation-form .res{grid-column:1/-1}
+.consultation-form .website-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.res.success{border-color:#5a8054;background:rgba(90,128,84,.08);color:#365b32}
+.res.error{border-color:#9b2c2c;background:rgba(155,44,44,.08);color:#7a2020}
 .consultation-video-wrap{
   position:relative;
   width:100%;

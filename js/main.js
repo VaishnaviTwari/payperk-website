@@ -23,8 +23,6 @@ if(consultationVideo){
   }),{threshold:.2});
   videoObserver.observe(consultationVideo);
 }
-// Opens a pre-addressed email draft in the visitor's email application.
-const CONSULTATION_EMAIL='support.payperk@gmail.com';
 const fm=$('#fm'),res=$('#res');
 const rules={n:v=>v.trim().length>1||'Enter your full name.',e:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||'Enter a valid email address, like name@example.com.',p:v=>/^[+\d][\d\s()-]{7,16}$/.test(v.trim())||'Enter a valid phone number, 8 to 16 digits.'};
 const check=(id)=>{const el=document.getElementById(id),r=rules[id](el.value);el.classList.toggle('bad',r!==true);el.setAttribute('aria-invalid',r!==true);el.parentNode.querySelector('.err').textContent=r===true?'':r;return r===true};
@@ -34,16 +32,34 @@ const v=Object.keys(rules).map(check).every(Boolean),k=$('#k').checked;$('#k').c
 if(!v||!k){(fm.querySelector('.bad')||$('#k')).focus();return}
 const b=$('#sb');b.disabled=true;b.textContent='Sending…';
 const data=new FormData(fm);
-const subject=`Consultation request from ${data.get('name')}`;
-const body=[
-  `Full name: ${data.get('name')}`,
-  `Email: ${data.get('email')}`,
-  `Phone: ${data.get('phone')}`,
-  '',
-  'Additional information:',
-  data.get('additionalInformation')
-].join('\n');
-const mailto=`mailto:${CONSULTATION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-window.location.href=mailto;
-res.textContent='An email draft has been opened. Please send it to complete your consultation request.';
-res.style.display='block';b.disabled=false;b.textContent='Request a Confidential Consultation'});
+const payload={
+  name:data.get('name'),
+  email:data.get('email'),
+  phone:data.get('phone'),
+  requirements:data.get('additionalInformation'),
+  consent:k,
+  website:data.get('website')
+};
+try{
+  const response=await fetch('/api/consultation',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'We could not submit your request. Please try again.');
+  res.className='res success';
+  res.textContent='Thank you. Your consultation request has been received. Our team will contact you soon.';
+  res.style.display='block';
+  fm.reset();
+  b.textContent='Request Received';
+  b.disabled=true;
+  fm.querySelectorAll('.err').forEach(el=>el.textContent='');
+  fm.querySelectorAll('.bad').forEach(el=>el.classList.remove('bad'));
+}catch(error){
+  res.className='res error';
+  res.textContent=error.message||'We could not send your request. Please try again or email support.papercare@gmail.com.';
+  res.style.display='block';
+  b.disabled=false;
+  b.textContent='Request a Confidential Consultation';
+}});
