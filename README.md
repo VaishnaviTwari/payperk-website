@@ -13,7 +13,7 @@ Open `index.html` in a browser, or serve the folder:
 - assets/hero.jpg: hero photograph (replace with final campaign art)
 
 ## To finish before launch
-1. Contact form: set `ENDPOINT` at the top of the form section in js/main.js to your backend or form-service URL. Until then it validates but sends nothing.
+1. Contact form: submitting opens an email draft addressed to `support.payperk@gmail.com`. The visitor's email application must be configured to send the message.
 2. Fill in the five service descriptions (PerkFolio, PerkPath, PerkGuide, PerkTrack, PerkReturns).
 3. Add Privacy Policy and Terms text (links currently open a placeholder dialog).
 4. Add verified client stories; replace the "coming soon" placeholder.

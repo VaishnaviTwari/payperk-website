@@ -23,18 +23,27 @@ if(consultationVideo){
   }),{threshold:.2});
   videoObserver.observe(consultationVideo);
 }
-// Form. Set ENDPOINT to a form backend URL (e.g. your API or a form service) to enable real submissions.
-const ENDPOINT='';
+// Opens a pre-addressed email draft in the visitor's email application.
+const CONSULTATION_EMAIL='support.payperk@gmail.com';
 const fm=$('#fm'),res=$('#res');
-const rules={business:v=>v.trim().length>1||'Enter your business name.',n:v=>v.trim().length>1||'Enter your full name.',e:v=>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)||'Enter a valid email address, like name@example.com.',p:v=>/^[+\\d][\\d\\s()-]{7,16}$/.test(v.trim())||'Enter a valid phone number, 8 to 16 digits.'};
+const rules={n:v=>v.trim().length>1||'Enter your full name.',e:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||'Enter a valid email address, like name@example.com.',p:v=>/^[+\d][\d\s()-]{7,16}$/.test(v.trim())||'Enter a valid phone number, 8 to 16 digits.'};
 const check=(id)=>{const el=document.getElementById(id),r=rules[id](el.value);el.classList.toggle('bad',r!==true);el.setAttribute('aria-invalid',r!==true);el.parentNode.querySelector('.err').textContent=r===true?'':r;return r===true};
 Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
 fm.addEventListener('submit',async e=>{e.preventDefault();res.style.display='none';
 const v=Object.keys(rules).map(check).every(Boolean),k=$('#k').checked;$('#k').closest('.f').querySelector('.err').textContent=k?'':'Please agree to continue.';
 if(!v||!k){(fm.querySelector('.bad')||$('#k')).focus();return}
 const b=$('#sb');b.disabled=true;b.textContent='Sending…';
-try{if(!ENDPOINT){await new Promise(r=>setTimeout(r,600));throw new Error('noep')}
-const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(fm)))});if(!r.ok)throw 0;
-fm.reset();res.textContent='Thank you. Our team will contact you to arrange your confidential consultation.'}
-catch(x){res.textContent=x.message=='noep'?'Your details are valid, but this form is not connected to a backend yet, so nothing was sent. Set ENDPOINT in the page script to enable submissions.':'We could not send your enquiry. Please try again in a moment.'}
+const data=new FormData(fm);
+const subject=`Consultation request from ${data.get('name')}`;
+const body=[
+  `Full name: ${data.get('name')}`,
+  `Email: ${data.get('email')}`,
+  `Phone: ${data.get('phone')}`,
+  '',
+  'Additional information:',
+  data.get('additionalInformation')
+].join('\n');
+const mailto=`mailto:${CONSULTATION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+window.location.href=mailto;
+res.textContent='An email draft has been opened. Please send it to complete your consultation request.';
 res.style.display='block';b.disabled=false;b.textContent='Request a Confidential Consultation'});
