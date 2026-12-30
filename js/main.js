@@ -58,7 +58,7 @@ try{
   fm.querySelectorAll('.bad').forEach(el=>el.classList.remove('bad'));
 }catch(error){
   res.className='res error';
-  res.textContent=error.message||'We could not send your request. Please try again or email support.papercare@gmail.com.';
+  res.textContent=error.message||'We could not send your request. Please try again or email support.payperk@gmail.com.';
   res.style.display='block';
   b.disabled=false;
   b.textContent='Request a Confidential Consultation';

@@ -13,7 +13,7 @@ Open `index.html` in a browser, or serve the folder:
 - assets/hero.jpg: hero photograph (replace with final campaign art)
 
 ## To finish before launch
-1. Consultation form: configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in Vercel. The serverless handler sends notifications to `support.papercare@gmail.com`.
+1. Consultation form: configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in Vercel. The serverless handler sends notifications to `support.payperk@gmail.com`.
 2. Fill in the five service descriptions (PerkFolio, PerkPath, PerkGuide, PerkTrack, PerkReturns).
 3. Add Privacy Policy and Terms text (links currently open a placeholder dialog).
 4. Add verified client stories; replace the "coming soon" placeholder.

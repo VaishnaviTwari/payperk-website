@@ -1,6 +1,6 @@
 const { Resend } = require('resend');
 
-const RECIPIENT = process.env.CONSULTATION_RECIPIENT || 'support.papercare@gmail.com';
+const RECIPIENT = process.env.CONSULTATION_RECIPIENT || 'support.payperk@gmail.com';
 const FROM = process.env.RESEND_FROM_EMAIL;
 const submissionWindow = new Map();
 
