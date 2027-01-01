@@ -10,6 +10,22 @@ if(steps){
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--w','100%');o.unobserve(e.target)}}),{threshold:.4}).observe(steps);
 }
 const ok=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const servicesGrid=$('#svc');
+if(servicesGrid){
+  if(!ok){
+    servicesGrid.classList.add('is-active');
+  }else{
+    const servicesObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          servicesGrid.classList.add('is-active');
+          servicesObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.14});
+    servicesObserver.observe(servicesGrid);
+  }
+}
 const approachTimeline=$('.approach-timeline');
 if(approachTimeline){
   if(!ok){
