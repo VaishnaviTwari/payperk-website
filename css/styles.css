@@ -268,14 +268,25 @@ nav.s{background:rgba(5,5,5,.82);backdrop-filter:blur(12px);padding-top:calc(10p
 .soon{font:italic 26px var(--serif);color:#777;border:1px dashed #bbb;padding:40px;text-align:center}
 @media(max-width:900px){.st{grid-template-columns:1fr}}
 /* value */
-.flow{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center;margin-top:64px;gap:10px}
-.coin{aspect-ratio:1;max-width:260px;margin:auto;border-radius:50%;display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(circle at 30% 25%,#2a2417,#0a0a0a 70%);border:1px solid var(--g2);box-shadow:inset 0 0 40px rgba(216,184,117,.12),0 0 50px rgba(197,161,91,.1);transition:.5s}
-.coin:hover{transform:rotate(-3deg) scale(1.04);border-color:var(--g4)}
-.coin b{display:block;font:400 22px var(--serif);color:var(--g1);margin-bottom:6px}.coin span{font-size:13px;opacity:.7}
-.ln{height:1px;background:linear-gradient(90deg,var(--g3),var(--g4),var(--g3));background-size:200%;animation:fw 3s linear infinite}
-@keyframes fw{to{background-position:-200% 0}}
-.note{max-width:640px;margin:56px auto 0;text-align:center;font:italic 26px/1.4 var(--serif)}
-@media(max-width:900px){.flow{grid-template-columns:1fr}.ln{width:1px;height:44px;margin:auto}}
+.value-model-section{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  background:#050505;
+  overflow:hidden;
+  line-height:0;
+}
+.value-model-image{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:none;
+  margin:0;
+  padding:0;
+  object-fit:contain;
+  object-position:center;
+}
 /* about */
 .ab{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
 .ab p{columns:1;font-size:16px;opacity:.78}

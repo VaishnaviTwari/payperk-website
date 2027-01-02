@@ -77,11 +77,13 @@ const payload={
   website:data.get('website')
 };
 try{
+  console.info('[consultation] API request started', {endpoint:'/api/consultation'});
   const response=await fetch('/api/consultation',{
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify(payload)
   });
+  console.info('[consultation] API response received', {status:response.status});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||'We could not submit your request. Please try again.');
   res.className='res success';

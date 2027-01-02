@@ -29,21 +29,40 @@ function getClientIp(request) {
 }
 
 module.exports = async function handler(request, response) {
+  console.info('[consultation] Endpoint reached', {
+    method: request.method,
+    hasBody: Boolean(request.body)
+  });
+
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST');
     return response.status(405).json({ error: 'Method not allowed.' });
   }
 
+  const body = request.body || {};
+  console.info('[consultation] Form submission received', {
+    hasName: Boolean(clean(body.name, 100)),
+    hasEmail: Boolean(clean(body.email, 254)),
+    consentProvided: body.consent === true
+  });
+
   if (!process.env.RESEND_API_KEY) {
-    console.error('RESEND_API_KEY is not configured');
+    console.error('[consultation] Configuration missing', {
+      resendApiKeyConfigured: false,
+      resendFromEmailConfigured: Boolean(FROM)
+    });
     return response.status(500).json({ error: 'Email service is temporarily unavailable.' });
   }
   if (!FROM) {
-    console.error('RESEND_FROM_EMAIL is not configured');
+    console.error('[consultation] Configuration missing', {
+      resendApiKeyConfigured: true,
+      resendFromEmailConfigured: false
+    });
     return response.status(500).json({ error: 'Email service is temporarily unavailable.' });
   }
 
-  const body = request.body || {};
+  console.info('[consultation] Resend client initialization started');
+
   if (clean(body.website, 200)) {
     return response.status(400).json({ error: 'Unable to submit your request.' });
   }
@@ -127,6 +146,8 @@ module.exports = async function handler(request, response) {
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
+    console.info('[consultation] Resend client initialized');
+    console.info('[consultation] Resend send request attempted');
     const { data, error } = await resend.emails.send({
       from: FROM,
       to: [RECIPIENT],
@@ -136,12 +157,21 @@ module.exports = async function handler(request, response) {
       text
     });
     if (error) {
-      console.error('Resend rejected booking email', error);
+      console.error('[consultation] Resend response received with error', {
+        errorName: error.name || 'unknown',
+        errorStatus: error.statusCode || error.status || null
+      });
       return response.status(502).json({ error: 'We could not send your request. Please try again.' });
     }
+    console.info('[consultation] Resend response received', {
+      emailAccepted: Boolean(data?.id)
+    });
     return response.status(200).json({ ok: true, id: data?.id || null });
   } catch (error) {
-    console.error('Resend booking delivery failed', error);
+    console.error('[consultation] Resend delivery failed', {
+      errorName: error?.name || 'unknown',
+      errorStatus: error?.statusCode || error?.status || null
+    });
     return response.status(502).json({ error: 'We could not send your request. Please try again.' });
   }
 };
