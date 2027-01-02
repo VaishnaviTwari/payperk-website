@@ -3,8 +3,8 @@ const nav=$('#nav'),lk=$('#links'),bg=$('#bg');
 addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40),{passive:true});
 bg.onclick=()=>{const o=lk.classList.toggle('o');bg.classList.toggle('o',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu')};
 $$('#links a').forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('o');bg.classList.remove('o')}));
-const secs=['home','approach','services','experience','stories','about','contact'].map(i=>document.getElementById(i));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe&&secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe(s));
+const secs=['home','approach','services','experience','stories','contact'].map(i=>document.getElementById(i)).filter(Boolean);
+secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe(s));
 const steps=$('#steps');
 if(steps){
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--w','100%');o.unobserve(e.target)}}),{threshold:.4}).observe(steps);
